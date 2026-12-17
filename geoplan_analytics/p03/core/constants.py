@@ -1,0 +1,64 @@
+# -*- coding: utf-8 -*-
+TOOL_NAME = 'PWK-GEE Land Change & Urban Expansion Analytics'
+TOOL_DISPLAY_NAME = 'P03 — PWK-GEE Land Change & Urban Expansion Analytics v1.1.4 FINAL P01-DRIVEN — DIRECT POLYGONIZE + NODATA FIX'
+TOOL_ID = 'pwk_gee_land_change_urban_expansion'
+TOOL_VERSION = '1.1.4'
+PROVIDER_ID = 'pwk_gee_p03'
+PROVIDER_NAME = 'PWK-GEE — Land Change & Urban Expansion'
+AUTHOR = 'Kiky Permana Setiawan'
+
+COMMON_BANDS = ('blue','green','red','nir','swir1','swir2')
+INDEX_ORDER = ('NDVI','NDBI','MNDWI','SAVI','NDMI','BSI')
+NODATA_FLOAT = -9999.0
+NODATA_CLASS = 0
+GTIFF_OPTIONS = ['TILED=YES','COMPRESS=LZW','BLOCKXSIZE=256','BLOCKYSIZE=256','BIGTIFF=IF_SAFER']
+OVERVIEWS = [2,4,8,16]
+
+# Harmonized spectral land-cover classes. These are planning-support spectral classes,
+# not statutory land-use categories or ground truth.
+LC = {
+    0: 'NODATA',
+    1: 'WATER',
+    2: 'BUILT_UP_SPECTRAL',
+    3: 'BARE_OPEN_SURFACE',
+    4: 'DENSE_VEGETATION',
+    5: 'LOW_SPARSE_VEGETATION',
+    6: 'AGRICULTURAL_HERBACEOUS_CANDIDATE',
+    7: 'WET_FLOODED_VEGETATION',
+    8: 'MIXED_UNCERTAIN',
+}
+LC_PALETTE = {
+    0:'#e5e7eb', 1:'#2c7bb6', 2:'#d73027', 3:'#a6611a', 4:'#1a9850',
+    5:'#91cf60', 6:'#d9ef8b', 7:'#66c2a5', 8:'#bdbdbd'
+}
+EVIDENCE = {0:'NODATA',1:'REVIEW',2:'LIMITED',3:'MODERATE',4:'STRONG'}
+NEW_BUILT = {0:'NOT_NEW_BUILT',1:'UB1_STRONG',2:'UB2_MODERATE',3:'UB3_LIMITED',4:'UB4_REVIEW',5:'UB5_NODATA'}
+NEW_BUILT_PALETTE = {0:'#f2f2f2',1:'#b2182b',2:'#ef8a62',3:'#fddbc7',4:'#7b3294',5:'#cccccc'}
+TRANS_GROUP = {
+    0:'STABLE', 10:'VEGETATION_TO_BUILT', 11:'AGRICULTURE_TO_BUILT', 12:'BARE_TO_BUILT',
+    13:'WATER_WET_TO_BUILT_REVIEW', 20:'BUILT_TO_NON_BUILT_REVIEW', 30:'VEGETATION_CHANGE',
+    40:'WATER_WET_CHANGE', 50:'BARE_OPEN_CHANGE', 90:'OTHER_CHANGE'
+}
+TRANS_PALETTE = {0:'#f2f2f2',10:'#d73027',11:'#ef6548',12:'#fc8d59',13:'#7b3294',20:'#4575b4',30:'#66bd63',40:'#2c7bb6',50:'#a6611a',90:'#bdbdbd'}
+EXPANSION = {'INFILLING':'#1a9850','EDGE_EXPANSION':'#fee08b','OUTLYING':'#d73027','REVIEW':'#bdbdbd'}
+
+QA_BITS = {
+    'LOW_BASE_EVIDENCE': 1,
+    'LOW_TARGET_EVIDENCE': 2,
+    'CROSS_SENSOR': 4,
+    'TEMPORAL_MONTH_MISMATCH': 8,
+    'AOI_MISMATCH': 16,
+    'RESOLUTION_HARMONIZED': 32,
+    'CRS_HARMONIZED': 64,
+    'WATER_WET_TO_BUILT': 128,
+    'BUILT_LOSS': 256,
+    'MIXED_UNCERTAIN_TRANSITION': 512,
+    'THRESHOLD_SENSITIVE': 1024,
+    'SOURCE_REVIEW': 2048,
+}
+
+RUN_OK='RUN_OK'
+RUN_OK_WITH_REVIEW='RUN_OK_WITH_REVIEW'
+RUN_PARTIAL='RUN_PARTIAL'
+RUN_FAILED='RUN_FAILED'
+RUN_CANCELLED='RUN_CANCELLED'

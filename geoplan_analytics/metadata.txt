@@ -1,0 +1,18 @@
+[general]
+name=GeoPlan Analytics
+qgisMinimumVersion=3.40
+qgisMaximumVersion=3.99
+version=1.1.1
+author=Kiky Permana Setiawan
+email=kikypermana@umbjm.ac.id
+description=Integrated QGIS Processing platform for auditable spatial-data acquisition, regional-urban analytics, land-change analysis, and experimental agricultural commodity and regional-development analytics.
+about=GeoPlan Analytics is a unified QGIS Processing platform with four auditable modules. P01 is the acquisition and evidence hub and is being extended from annual planning composites toward profile-based project packages that can also contain agricultural Sentinel-2/Sentinel-1 time series, reference proxies and environmental context. P02 analyzes one compatible P01 package for regional and urban planning evidence. P03 compares compatible BASE and TARGET P01 packages for land-change and urban-expansion evidence. P04 is experimental; the target architecture is P01-driven commodity and regional-development analytics with explicit confidence, provenance, applicability, abstention and optional independent validation. The current alpha retains the direct-GEE P04 prototype while the P01-driven contract is implemented. P01 and the current P04 prototype require an internet connection, a Google Earth Engine account, an enabled Google Cloud project, the earthengine-api Python package and requests; P02 package mode requires defusedxml for safe VRT parsing; NumPy and GDAL/OGR are normally supplied with QGIS. Outputs are analytical evidence and must not be interpreted as legal land-use status, official commodity inventory, building ground truth, crop ground truth, or spatial-plan violations without appropriate validation.
+category=Raster
+hasProcessingProvider=True
+experimental=True
+deprecated=False
+tags=spatial planning,regional planning,urban planning,geospatial analytics,remote sensing,Google Earth Engine,Sentinel-1,Sentinel-2,Landsat,land change,urban expansion,agriculture,crop mapping,commodity,regional development,evidence,planning support
+homepage=https://github.com/kikypermana-geoplan/geoplan-analytics#readme
+repository=https://github.com/kikypermana-geoplan/geoplan-analytics
+tracker=https://github.com/kikypermana-geoplan/geoplan-analytics/issues
+changelog=1.1.1 - Improved reliability and validation: hardened VRT XML parsing, explicit non-security fingerprints, exception logging and targeted lint fixes. Experimental; existing analytical engines retained.
